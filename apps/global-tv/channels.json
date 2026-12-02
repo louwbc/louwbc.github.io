@@ -6534,13 +6534,14 @@
   },
   {
     "title": "TV BRICS English (1080p)",
-    "region": "亚洲",
+    "region": "欧洲",
+    "country": "俄罗斯",
     "language": "英语",
     "category": "综合",
     "kind": "hls",
     "streamUrl": "https://engbrics.mediacdn.ru/cdn/brics/english/playlist.m3u8",
     "watchUrl": "https://engbrics.mediacdn.ru/cdn/brics/english/playlist.m3u8",
-    "note": "亚洲英语频道，分类为综合，来自公开 HLS 直播源。",
+    "note": "俄罗斯 TV BRICS 的英语综合频道，聚焦金砖国家议题。",
     "id": "tvbricsenglish-in-sd"
   },
   {
@@ -9822,5 +9823,41 @@
     "watchUrl": "https://www.abc.net.au/abctv/",
     "note": "澳大利亚 ABC 教育与青少年频道，来自公开 HLS 源。",
     "id": "abc-entertains-au"
+  },
+  {
+    "title": "RT News (English) (1080p)",
+    "region": "欧洲",
+    "country": "俄罗斯",
+    "language": "英语",
+    "category": "国际新闻",
+    "kind": "hls",
+    "streamUrl": "https://rt-glb.rttv.com/live/rtnews/playlist.m3u8",
+    "watchUrl": "https://www.rt.com/on-air/",
+    "note": "俄罗斯 RT 面向国际播出的英语新闻主频道，24 小时滚动报道国际时政。",
+    "id": "rt-news-english"
+  },
+  {
+    "title": "RT Documentary (English) (1080p)",
+    "region": "欧洲",
+    "country": "俄罗斯",
+    "language": "英语",
+    "category": "纪录片",
+    "kind": "hls",
+    "streamUrl": "https://rt-rtd.rttv.com/live/rtdoc/playlist.m3u8",
+    "watchUrl": "https://rtd.rt.com/",
+    "note": "俄罗斯 RT 的英语纪录片频道，以俄罗斯视角播出纪实专题。",
+    "id": "rt-documentary-english"
+  },
+  {
+    "title": "RT India (English) (1080p)",
+    "region": "亚洲",
+    "country": "俄罗斯",
+    "language": "英语",
+    "category": "国际新闻",
+    "kind": "hls",
+    "streamUrl": "https://mumbai-edge.smartplaytv.in/RTIndia/index.m3u8",
+    "watchUrl": "https://www.rt.com/india/",
+    "note": "俄罗斯 RT 面向印度与南亚的英语新闻频道。",
+    "id": "rt-india-english"
   }
 ]
