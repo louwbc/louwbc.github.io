@@ -158,8 +158,8 @@ function setupControls() {
   ui.subtitleBtn.addEventListener('click', toggleSubtitle)
   ui.floatingSubtitleBtn.addEventListener('click', toggleSubtitle)
 
-  document.addEventListener('fullscreenchange', updateFullscreenButtons)
-  document.addEventListener('webkitfullscreenchange', updateFullscreenButtons)
+  document.addEventListener('fullscreenchange', handleFullscreenChange)
+  document.addEventListener('webkitfullscreenchange', handleFullscreenChange)
 }
 
 function setupPlayer() {
@@ -677,6 +677,7 @@ async function togglePlayerFullscreen() {
       return
     }
     setInfo('已进入页面全屏，可继续用 N / P / Space 控制')
+    syncFloatingVideoDock()
   } catch (_) {
     setInfo('进入全屏失败，请再试一次')
   }
@@ -715,6 +716,12 @@ function updateFullscreenButtons() {
   ui.floatingFullscreenBtn.disabled = !enabled
   ui.playerFullscreenBtn.textContent = label
   ui.floatingFullscreenBtn.textContent = label
+}
+
+function handleFullscreenChange() {
+  updateFullscreenButtons()
+  // 全屏时 <video> 必须留在全屏元素（#stageShell）内部，否则只剩声音没有画面
+  syncFloatingVideoDock()
 }
 
 async function toggleCurrentPlayback() {
@@ -1116,6 +1123,8 @@ function shouldDockVideo() {
   const channel = getCurrentChannel()
   if (state.playbackMode !== 'video') return false
   if (!channel || channel.kind !== 'hls') return false
+  // 页面全屏时不能把视频挪出 #stageShell，否则全屏内只剩声音没有画面
+  if (isPlayerFullscreen()) return false
   return !state.stageInView
 }
 
